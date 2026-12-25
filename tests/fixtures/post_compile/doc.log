@@ -1,0 +1,12 @@
+This is LuaHBTeX, Version 1.22.0 (TeX Live 2026)
+(./doc.tex
+LaTeX2e <2025-11-01>
+Package tagpdf Info: Tagging activated via DocumentMetadata.
+
+Package tagpdf Warning: Structure 14 not closed properly on input line 35.
+
+LaTeX socket Warning: socket conflict detected while closing table group.
+
+Package luamml Warning: Unsupported macro construct; missing ActualText on input line 46.
+)
+Output written on doc.pdf (1 page, 24180 bytes).

@@ -1,0 +1,30 @@
+\section{Methodology}
+This document demonstrates canonical PDF/UA-2 compliant LaTeX source markup.
+We highlight \textbf{\textcolor{blue}{critical convergence thresholds}} with both bold structure and color.
+
+\subsection{Numerical Convergence}
+\begin{equation}
+  \|r_k\|_2 \le 10^{-6}
+\end{equation}
+
+\begin{figure}[htbp]
+  \includegraphics[width=0.75\linewidth, alt={Line chart of residual norm decreasing below 1e-6 by iteration 12}]{conv.pdf}
+  \caption{Solver residual convergence over twelve iterations.}
+\end{figure}
+
+\includegraphics[artifact]{decorative_rule.pdf}
+
+\begin{table}[htbp]
+  \tagpdfsetup{table/header-rows={1}}
+  \caption{Benchmark timing summary across mesh sizes.}
+  \begin{tabular}{lrr}
+    \toprule
+    Mesh & Iterations & Runtime (ms) \\
+    \midrule
+    Coarse & 8 & 14.2 \\
+    Fine & 12 & 41.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+See the \href{https://tug.org/twg/accessibility/}{TUG PDF Accessibility Working Group overview} for current tagging standards.

@@ -1,0 +1,13 @@
+% Preamble split fixture: \DocumentMetadata is loaded via \input{meta} before \documentclass
+\input{meta}
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\title{Split Preamble Verification}
+\hypersetup{pdftitle={Split Preamble Verification}}
+
+\begin{document}
+\section{Overview}
+Everything is configured via the included metadata file before \verb|\documentclass|.
+\end{document}

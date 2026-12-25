@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# TeX / LaTeX / l3build outputs
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.pdf
+*.synctex.gz
+*.toc
+*.xdv
+!tests/fixtures/post_compile/doc.log
+
+# Tool / CI outputs
+*.sarif
+ltxua-results*.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~

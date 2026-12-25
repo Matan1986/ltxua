@@ -1,0 +1,1437 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "ltxua",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/Matan1986/ltxua",
+          "rules": [
+            {
+              "id": "UA-FIG-001",
+              "name": "Graphic missing alt text or artifact declaration",
+              "shortDescription": {
+                "text": "Graphic missing alt text or artifact declaration"
+              },
+              "help": {
+                "text": "Add alt={concise description} or artifact to \\includegraphics[...]{...}."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "FIG",
+                "reference": "ISO 14289-2 §8.2.5.26"
+              }
+            },
+            {
+              "id": "UA-FIG-002",
+              "name": "Graphic has empty or whitespace-only alt text",
+              "shortDescription": {
+                "text": "Graphic has empty or whitespace-only alt text"
+              },
+              "help": {
+                "text": "Provide meaningful alternative text inside alt={...}, or mark decorative graphics with artifact."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "FIG",
+                "reference": "ISO 14289-2 §8.2.5.26"
+              }
+            },
+            {
+              "id": "UA-FIG-003",
+              "name": "Graphic uses placeholder or filename-like alt text",
+              "shortDescription": {
+                "text": "Graphic uses placeholder or filename-like alt text"
+              },
+              "help": {
+                "text": "Replace placeholder alt text with a concise description of the information conveyed by the graphic."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "FIG",
+                "reference": "ISO 14289-2 §8.2.5.26 / WCAG 1.1.1"
+              }
+            },
+            {
+              "id": "UA-FIG-004",
+              "name": "Vector drawing environment lacks alt text or artifact tagging wrapper",
+              "shortDescription": {
+                "text": "Vector drawing environment lacks alt text or artifact tagging wrapper"
+              },
+              "help": {
+                "text": "Wrap tikzpicture/pgfpicture/circuitikz with \\tagstructbegin{tag=Figure, alt={...}} ... \\tagstructend or mark as artifact."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "FIG",
+                "reference": "ISO 14289-2 §8.2.5.26"
+              }
+            },
+            {
+              "id": "UA-FIG-005",
+              "name": "Non-artifact figure environment lacks \\caption",
+              "shortDescription": {
+                "text": "Non-artifact figure environment lacks \\caption"
+              },
+              "help": {
+                "text": "Add a descriptive \\caption{...} inside the figure environment (or mark decorative images as artifact)."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "family": "FIG",
+                "reference": "ISO 14289-2 §8.2.5.26 / Document Usability"
+              }
+            },
+            {
+              "id": "UA-META-001",
+              "name": "Missing \\DocumentMetadata",
+              "shortDescription": {
+                "text": "Missing \\DocumentMetadata"
+              },
+              "help": {
+                "text": "Add \\DocumentMetadata{lang=en, pdfversion=2.0, pdfstandard=ua-2, tagging=on} before \\documentclass."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "META",
+                "reference": "ISO 14289-2 §8.2 / LaTeX Tagging Project"
+              }
+            },
+            {
+              "id": "UA-META-002",
+              "name": "\\DocumentMetadata placed after \\documentclass",
+              "shortDescription": {
+                "text": "\\DocumentMetadata placed after \\documentclass"
+              },
+              "help": {
+                "text": "Move \\DocumentMetadata{...} so that it appears strictly before \\documentclass."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "META",
+                "reference": "LaTeX PDF Management / pdfmanagement"
+              }
+            },
+            {
+              "id": "UA-META-003",
+              "name": "Tagging not enabled in \\DocumentMetadata",
+              "shortDescription": {
+                "text": "Tagging not enabled in \\DocumentMetadata"
+              },
+              "help": {
+                "text": "Add tagging=on inside \\DocumentMetadata{...}."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "META",
+                "reference": "ISO 14289-2 §8.2"
+              }
+            },
+            {
+              "id": "UA-META-004",
+              "name": "Missing or invalid BCP-47 language tag",
+              "shortDescription": {
+                "text": "Missing or invalid BCP-47 language tag"
+              },
+              "help": {
+                "text": "Specify a valid BCP-47 language tag in \\DocumentMetadata{...}, e.g., lang=en or lang=en-US."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "META",
+                "reference": "ISO 14289-2 §8.2.5.14 / BCP-47"
+              }
+            },
+            {
+              "id": "UA-META-005",
+              "name": "Incomplete PDF/UA-2 standard, version, or title metadata",
+              "shortDescription": {
+                "text": "Incomplete PDF/UA-2 standard, version, or title metadata"
+              },
+              "help": {
+                "text": "Set pdfstandard=ua-2, pdfversion=2.0 in \\DocumentMetadata and define \\title{...} or \\hypersetup{pdftitle={...}}."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "META",
+                "reference": "ISO 14289-2 §8.2.1 / §8.8"
+              }
+            },
+            {
+              "id": "UA-META-006",
+              "name": "Math content present without MathML-SE or explicit math tagging setup",
+              "shortDescription": {
+                "text": "Math content present without MathML-SE or explicit math tagging setup"
+              },
+              "help": {
+                "text": "Add tagging-setup={math/setup=mathml-SE} inside \\DocumentMetadata{...} (requires LuaLaTeX)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "META",
+                "reference": "ISO 14289-2 §8.2.5.20 / LaTeX luamml"
+              }
+            },
+            {
+              "id": "UA-PKG-001",
+              "name": "Class or package is incompatible with LaTeX tagging",
+              "shortDescription": {
+                "text": "Class or package is incompatible with LaTeX tagging"
+              },
+              "help": {
+                "text": "Replace or remove the incompatible package/class with a tagging-compatible alternative."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "PKG",
+                "reference": "LaTeX Tagging Project latex-tagging-status"
+              }
+            },
+            {
+              "id": "UA-PKG-002",
+              "name": "Class or package is only partially compatible with tagging",
+              "shortDescription": {
+                "text": "Class or package is only partially compatible with tagging"
+              },
+              "help": {
+                "text": "Review the latex-tagging-status note and verify the compiled PDF structure tree with 'ltxua audit --tags'."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "PKG",
+                "reference": "LaTeX Tagging Project latex-tagging-status"
+              }
+            },
+            {
+              "id": "UA-PKG-003",
+              "name": "Class or package has unknown tagging compatibility",
+              "shortDescription": {
+                "text": "Class or package has unknown tagging compatibility"
+              },
+              "help": {
+                "text": "Test the compiled PDF with 'ltxua audit --tags' and check upstream latex-tagging-status."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "family": "PKG",
+                "reference": "LaTeX Tagging Project latex-tagging-status"
+              }
+            },
+            {
+              "id": "UA-PKG-004",
+              "name": "Deprecated or legacy accessibility package loaded",
+              "shortDescription": {
+                "text": "Deprecated or legacy accessibility package loaded"
+              },
+              "help": {
+                "text": "Remove legacy accessibility packages and use native \\DocumentMetadata{tagging=on, pdfstandard=ua-2}."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "PKG",
+                "reference": "LaTeX Tagging Project / tagpdf migration"
+              }
+            },
+            {
+              "id": "UA-PKG-005",
+              "name": "Non-LuaLaTeX engine or pdfTeX-only package used with MathML-SE / PDF/UA-2",
+              "shortDescription": {
+                "text": "Non-LuaLaTeX engine or pdfTeX-only package used with MathML-SE / PDF/UA-2"
+              },
+              "help": {
+                "text": "Compile with lualatex and remove pdfTeX/XeTeX-only encoding packages (e.g., inputenc, cmap)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "PKG",
+                "reference": "LaTeX luamml / LuaLaTeX requirement"
+              }
+            },
+            {
+              "id": "UA-POST-001",
+              "name": "Post-compile .log tagpdf / socket structure error",
+              "shortDescription": {
+                "text": "Post-compile .log tagpdf / socket structure error"
+              },
+              "help": {
+                "text": "Inspect the flagged tagpdf/socket error and close open structure/MC groups or update incompatible macros."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "POST",
+                "reference": "LaTeX tagpdf / pdfmanagement (.log)"
+              }
+            },
+            {
+              "id": "UA-POST-002",
+              "name": "Post-compile .log luamml or Unicode mapping warning",
+              "shortDescription": {
+                "text": "Post-compile .log luamml or Unicode mapping warning"
+              },
+              "help": {
+                "text": "Provide explicit ActualText/alt or adjust math/font setup for clean LuaLaTeX Unicode mapping."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "POST",
+                "reference": "LaTeX luamml / Unicode ActualText (.log)"
+              }
+            },
+            {
+              "id": "UA-POST-003",
+              "name": "Compiled PDF structure tree Figure/Table/Formula accessibility defect",
+              "shortDescription": {
+                "text": "Compiled PDF structure tree Figure/Table/Formula accessibility defect"
+              },
+              "help": {
+                "text": "Add alt={...} on figures, header-rows on tables, or MathML-SE/ActualText on formulas."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "POST",
+                "reference": "ISO 14289-2 §8.2.5.26 / §8.2.5.20 (show-pdf-tags XML)"
+              }
+            },
+            {
+              "id": "UA-POST-004",
+              "name": "Compiled PDF structure tree heading skip or missing root Lang/Title",
+              "shortDescription": {
+                "text": "Compiled PDF structure tree heading skip or missing root Lang/Title"
+              },
+              "help": {
+                "text": "Fix skipped heading levels or set lang=... and pdftitle={...} in \\DocumentMetadata / \\hypersetup."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "POST",
+                "reference": "ISO 14289-2 §8.2.5.12 / §8.2.5.14 / §8.8 (show-pdf-tags XML)"
+              }
+            },
+            {
+              "id": "UA-POST-005",
+              "name": "veraPDF ISO 14289-2:2024 validation failure mapped to LaTeX",
+              "shortDescription": {
+                "text": "veraPDF ISO 14289-2:2024 validation failure mapped to LaTeX"
+              },
+              "help": {
+                "text": "Follow the mapped LaTeX-native remediation hint and re-validate compiled PDF."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "POST",
+                "reference": "ISO 14289-2:2024 (veraPDF JSON)"
+              }
+            },
+            {
+              "id": "UA-STR-001",
+              "name": "Skipped section heading hierarchy level",
+              "shortDescription": {
+                "text": "Skipped section heading hierarchy level"
+              },
+              "help": {
+                "text": "Avoid skipping heading levels; insert intermediate sectioning commands."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "STR",
+                "reference": "ISO 14289-2 §8.2.5.12"
+              }
+            },
+            {
+              "id": "UA-STR-002",
+              "name": "Empty section heading",
+              "shortDescription": {
+                "text": "Empty section heading"
+              },
+              "help": {
+                "text": "Provide a descriptive non-empty title inside the sectioning command."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "STR",
+                "reference": "ISO 14289-2 §8.2.5.12"
+              }
+            },
+            {
+              "id": "UA-STR-003",
+              "name": "Plain-TeX $$...$$ display math bypasses LaTeX math tagging",
+              "shortDescription": {
+                "text": "Plain-TeX $$...$$ display math bypasses LaTeX math tagging"
+              },
+              "help": {
+                "text": "Replace $$...$$ with \\[...\\] or an equation/align environment."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "STR",
+                "reference": "ISO 14289-2 §8.2.5.20 / LaTeX luamml"
+              }
+            },
+            {
+              "id": "UA-STR-004",
+              "name": "Non-descriptive or bare-URL \\href link text",
+              "shortDescription": {
+                "text": "Non-descriptive or bare-URL \\href link text"
+              },
+              "help": {
+                "text": "Use descriptive link text in \\href{url}{text} that explains the link destination."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "STR",
+                "reference": "ISO 14289-2 §8.2.5.26 / WCAG 2.4.4"
+              }
+            },
+            {
+              "id": "UA-STR-005",
+              "name": "Standalone visual pseudo-heading without sectioning command",
+              "shortDescription": {
+                "text": "Standalone visual pseudo-heading without sectioning command"
+              },
+              "help": {
+                "text": "Replace manual bold/size pseudo-headings with semantic \\section or \\subsection commands."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "family": "STR",
+                "reference": "ISO 14289-2 §8.2.5.12"
+              }
+            },
+            {
+              "id": "UA-STR-006",
+              "name": "Color-only emphasis (\\textcolor) without semantic wrapper",
+              "shortDescription": {
+                "text": "Color-only emphasis (\\textcolor) without semantic wrapper"
+              },
+              "help": {
+                "text": "Pair \\textcolor with semantic emphasis (\\emph, \\textbf) or textual structure."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "family": "STR",
+                "reference": "WCAG 1.4.1 (Use of Color)"
+              }
+            },
+            {
+              "id": "UA-TAB-001",
+              "name": "Table environment lacks table header or presentation tagging declaration",
+              "shortDescription": {
+                "text": "Table environment lacks table header or presentation tagging declaration"
+              },
+              "help": {
+                "text": "Add \\tagpdfsetup{table/header-rows={1}} (or table/tagging=presentation for layout tables)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "TAB",
+                "reference": "ISO 14289-2 §8.2.5.26 / LaTeX table socket"
+              }
+            },
+            {
+              "id": "UA-TAB-002",
+              "name": "Captioned data table sets table/header-rows=0 without header columns",
+              "shortDescription": {
+                "text": "Captioned data table sets table/header-rows=0 without header columns"
+              },
+              "help": {
+                "text": "Set table/header-rows={1} or table/header-columns={1} for captioned data tables."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "TAB",
+                "reference": "ISO 14289-2 §8.2.5.26"
+              }
+            },
+            {
+              "id": "UA-TAB-003",
+              "name": "Table uses \\multicolumn or \\multirow requiring header-scope audit",
+              "shortDescription": {
+                "text": "Table uses \\multicolumn or \\multirow requiring header-scope audit"
+              },
+              "help": {
+                "text": "Inspect compiled table cell headers and scopes using 'ltxua audit --tags'."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "family": "TAB",
+                "reference": "ISO 14289-2 §8.2.5.26"
+              }
+            },
+            {
+              "id": "UA-TAB-004",
+              "name": "Nested tabular environment breaks simple table tagging",
+              "shortDescription": {
+                "text": "Nested tabular environment breaks simple table tagging"
+              },
+              "help": {
+                "text": "Flatten nested tabular structures or mark outer layout grids with table/tagging=presentation."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "TAB",
+                "reference": "ISO 14289-2 §8.2.5.26"
+              }
+            },
+            {
+              "id": "UA-TAB-005",
+              "name": "Layout tabular inside \\author, \\title, or titlepage lacks presentation tagging",
+              "shortDescription": {
+                "text": "Layout tabular inside \\author, \\title, or titlepage lacks presentation tagging"
+              },
+              "help": {
+                "text": "Add \\tagpdfsetup{table/tagging=presentation} before layout-only tabular grids."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "family": "TAB",
+                "reference": "ISO 14289-2 §8.2.5.26"
+              }
+            },
+            {
+              "id": "UA-TAG-001",
+              "name": "Unbalanced \\tagstructbegin / \\tagstructend",
+              "shortDescription": {
+                "text": "Unbalanced \\tagstructbegin / \\tagstructend"
+              },
+              "help": {
+                "text": "Match every \\tagstructbegin{...} with a corresponding \\tagstructend in the same scope."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "TAG",
+                "reference": "LaTeX tagpdf"
+              }
+            },
+            {
+              "id": "UA-TAG-002",
+              "name": "Unbalanced \\tagmcbegin / \\tagmcend",
+              "shortDescription": {
+                "text": "Unbalanced \\tagmcbegin / \\tagmcend"
+              },
+              "help": {
+                "text": "Match every \\tagmcbegin{...} with a corresponding \\tagmcend."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "family": "TAG",
+                "reference": "LaTeX tagpdf"
+              }
+            },
+            {
+              "id": "UA-TAG-003",
+              "name": "Deprecated pre-v1.0 tagpdf key or command",
+              "shortDescription": {
+                "text": "Deprecated pre-v1.0 tagpdf key or command"
+              },
+              "help": {
+                "text": "Replace deprecated pre-v1.0 tagpdf keys/commands with modern \\DocumentMetadata / tagpdf v1.0+ interfaces."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "TAG",
+                "reference": "LaTeX tagpdf v1.0+ migration"
+              }
+            },
+            {
+              "id": "UA-TAG-004",
+              "name": "Raw low-level PDF injection command may emit untagged content",
+              "shortDescription": {
+                "text": "Raw low-level PDF injection command may emit untagged content"
+              },
+              "help": {
+                "text": "Replace \\pdfcatalog, \\special, or \\pdfliteral with LaTeX pdfmanagement / tagpdf interfaces."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "family": "TAG",
+                "reference": "ISO 14289-2 §8.2 / PDF Content Streams"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "UA-PKG-005",
+          "level": "warning",
+          "message": {
+            "text": "Magic comment selects 'pdflatex', but MathML-SE / PDF/UA-2 tagging requires LuaLaTeX. Fix: Compile with lualatex and remove pdfTeX/XeTeX-only encoding packages (e.g., inputenc, cmap)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "LaTeX luamml / LuaLaTeX requirement",
+            "fix": "Compile with lualatex and remove pdfTeX/XeTeX-only encoding packages (e.g., inputenc, cmap).",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-META-002",
+          "level": "error",
+          "message": {
+            "text": "\\DocumentMetadata appears after \\documentclass (must precede \\documentclass). Fix: Move \\DocumentMetadata{...} so that it appears strictly before \\documentclass."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "LaTeX PDF Management / pdfmanagement",
+            "fix": "Move \\DocumentMetadata{...} so that it appears strictly before \\documentclass.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-META-003",
+          "level": "error",
+          "message": {
+            "text": "\\DocumentMetadata does not enable tagging (expected tagging=on). Fix: Add tagging=on inside \\DocumentMetadata{...}."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2",
+            "fix": "Add tagging=on inside \\DocumentMetadata{...}.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-META-004",
+          "level": "error",
+          "message": {
+            "text": "\\DocumentMetadata is missing a valid BCP-47 lang=... attribute (got: english). Fix: Specify a valid BCP-47 language tag in \\DocumentMetadata{...}, e.g., lang=en or lang=en-US."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.14 / BCP-47",
+            "fix": "Specify a valid BCP-47 language tag in \\DocumentMetadata{...}, e.g., lang=en or lang=en-US.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-META-005",
+          "level": "warning",
+          "message": {
+            "text": "Missing PDF/UA-2 metadata: pdfstandard=ua-2, pdfversion=2.0, document title (\\title or \\hypersetup{pdftitle=...}). Fix: Set pdfstandard=ua-2, pdfversion=2.0 in \\DocumentMetadata and define \\title{...} or \\hypersetup{pdftitle={...}}."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.1 / §8.8",
+            "fix": "Set pdfstandard=ua-2, pdfversion=2.0 in \\DocumentMetadata and define \\title{...} or \\hypersetup{pdftitle={...}}.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-META-006",
+          "level": "warning",
+          "message": {
+            "text": "Math content detected without tagging-setup={math/setup=mathml-SE} (or explicit math/setup). Fix: Add tagging-setup={math/setup=mathml-SE} inside \\DocumentMetadata{...} (requires LuaLaTeX)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.20 / LaTeX luamml",
+            "fix": "Add tagging-setup={math/setup=mathml-SE} inside \\DocumentMetadata{...} (requires LuaLaTeX).",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-PKG-005",
+          "level": "warning",
+          "message": {
+            "text": "Package 'inputenc' indicates pdfTeX/XeTeX workflow incompatible with LuaLaTeX MathML-SE. Fix: Compile with lualatex and remove pdfTeX/XeTeX-only encoding packages (e.g., inputenc, cmap)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "LaTeX luamml / LuaLaTeX requirement",
+            "fix": "Compile with lualatex and remove pdfTeX/XeTeX-only encoding packages (e.g., inputenc, cmap).",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-PKG-001",
+          "level": "error",
+          "message": {
+            "text": "Package/class 'titlesec' is rated 'currently-incompatible' in latex-tagging-status. Fix: Redefines sectioning internals in ways that break heading tagging sockets. Replace or remove 'titlesec'."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "LaTeX Tagging Project latex-tagging-status",
+            "fix": "Redefines sectioning internals in ways that break heading tagging sockets. Replace or remove 'titlesec'.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-PKG-002",
+          "level": "warning",
+          "message": {
+            "text": "Package/class 'fancyhdr' is rated 'partially-compatible' in latex-tagging-status. Fix: Running headers/footers must be tagged as artifacts; verify output."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "LaTeX Tagging Project latex-tagging-status",
+            "fix": "Running headers/footers must be tagged as artifacts; verify output.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-PKG-003",
+          "level": "note",
+          "message": {
+            "text": "Package/class 'unknownpkg' has unknown tagging compatibility in latex-tagging-status. Fix: Test the compiled PDF with 'ltxua audit --tags' and check upstream latex-tagging-status."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "LaTeX Tagging Project latex-tagging-status",
+            "fix": "Test the compiled PDF with 'ltxua audit --tags' and check upstream latex-tagging-status.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-PKG-004",
+          "level": "error",
+          "message": {
+            "text": "Deprecated accessibility package 'axessibility' conflicts with native LaTeX tagging. Fix: Remove \\usepackage{axessibility} and use \\DocumentMetadata{tagging=on, pdfstandard=ua-2}."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "LaTeX Tagging Project / tagpdf migration",
+            "fix": "Remove \\usepackage{axessibility} and use \\DocumentMetadata{tagging=on, pdfstandard=ua-2}.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-TAB-005",
+          "level": "note",
+          "message": {
+            "text": "Layout 'tabular' inside \\author/\\title/titlepage lacks table/tagging=presentation. Fix: Add \\tagpdfsetup{table/tagging=presentation} before layout-only tabular grids."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.26",
+            "fix": "Add \\tagpdfsetup{table/tagging=presentation} before layout-only tabular grids.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-STR-001",
+          "level": "error",
+          "message": {
+            "text": "Skipped heading level: jumped from \\section to \\subsubsection. Fix: Avoid skipping heading levels; insert intermediate sectioning commands."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.12",
+            "fix": "Avoid skipping heading levels; insert intermediate sectioning commands.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-STR-002",
+          "level": "error",
+          "message": {
+            "text": "Sectioning command '\\subsection' has an empty title. Fix: Provide a descriptive non-empty title inside the sectioning command."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.12",
+            "fix": "Provide a descriptive non-empty title inside the sectioning command.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-STR-005",
+          "level": "note",
+          "message": {
+            "text": "Standalone visual pseudo-heading detected (\\noindent with bold + large font size). Fix: Replace manual bold/size pseudo-headings with semantic \\section or \\subsection commands."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.12",
+            "fix": "Replace manual bold/size pseudo-headings with semantic \\section or \\subsection commands.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-STR-006",
+          "level": "note",
+          "message": {
+            "text": "\\textcolor used without a semantic emphasis wrapper (\\emph, \\textbf, heading, or caption). Fix: Pair \\textcolor with semantic emphasis (\\emph, \\textbf) or textual structure."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "WCAG 1.4.1 (Use of Color)",
+            "fix": "Pair \\textcolor with semantic emphasis (\\emph, \\textbf) or textual structure.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-STR-004",
+          "level": "warning",
+          "message": {
+            "text": "\\href uses non-descriptive or bare-URL link text: 'click here'. Fix: Use descriptive link text in \\href{url}{text} that explains the link destination."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 61
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.26 / WCAG 2.4.4",
+            "fix": "Use descriptive link text in \\href{url}{text} that explains the link destination.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-STR-003",
+          "level": "error",
+          "message": {
+            "text": "Plain-TeX $$...$$ display math bypasses LaTeX math tagging hooks. Fix: Replace $$...$$ with \\[...\\] or an equation/align environment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.20 / LaTeX luamml",
+            "fix": "Replace $$...$$ with \\[...\\] or an equation/align environment.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-FIG-005",
+          "level": "note",
+          "message": {
+            "text": "Non-artifact 'figure' environment contains graphic(s) without \\caption. Fix: Add a descriptive \\caption{...} inside the figure environment (or mark decorative images as artifact)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.26 / Document Usability",
+            "fix": "Add a descriptive \\caption{...} inside the figure environment (or mark decorative images as artifact).",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-FIG-001",
+          "level": "error",
+          "message": {
+            "text": "\\includegraphics lacks 'alt={...}' or 'artifact' key. Fix: Add alt={concise description} or artifact to \\includegraphics[...]{...}."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.26",
+            "fix": "Add alt={concise description} or artifact to \\includegraphics[...]{...}.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-FIG-002",
+          "level": "error",
+          "message": {
+            "text": "\\includegraphics has empty or whitespace-only 'alt={...}'. Fix: Provide meaningful alternative text inside alt={...}, or mark decorative graphics with artifact."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.26",
+            "fix": "Provide meaningful alternative text inside alt={...}, or mark decorative graphics with artifact.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-FIG-003",
+          "level": "warning",
+          "message": {
+            "text": "\\includegraphics uses placeholder/filename alt text: 'fig1.png'. Fix: Replace placeholder alt text with a concise description of the information conveyed by the graphic."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.26 / WCAG 1.1.1",
+            "fix": "Replace placeholder alt text with a concise description of the information conveyed by the graphic.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-FIG-004",
+          "level": "warning",
+          "message": {
+            "text": "Drawing environment 'tikzpicture' lacks alt text or artifact tagging wrapper. Fix: Wrap tikzpicture/pgfpicture/circuitikz with \\tagstructbegin{tag=Figure, alt={...}} ... \\tagstructend or mark as artifact."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.26",
+            "fix": "Wrap tikzpicture/pgfpicture/circuitikz with \\tagstructbegin{tag=Figure, alt={...}} ... \\tagstructend or mark as artifact.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-TAB-001",
+          "level": "warning",
+          "message": {
+            "text": "Table environment 'tabular' lacks nearby \\tagpdfsetup{table/header-rows=...} or presentation declaration. Fix: Add \\tagpdfsetup{table/header-rows={1}} (or table/tagging=presentation for layout tables)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.26 / LaTeX table socket",
+            "fix": "Add \\tagpdfsetup{table/header-rows={1}} (or table/tagging=presentation for layout tables).",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-TAB-002",
+          "level": "warning",
+          "message": {
+            "text": "Captioned data table 'tabular' specifies table/header-rows=0 without header columns. Fix: Set table/header-rows={1} or table/header-columns={1} for captioned data tables."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.26",
+            "fix": "Set table/header-rows={1} or table/header-columns={1} for captioned data tables.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-TAB-003",
+          "level": "note",
+          "message": {
+            "text": "Table 'tabular' uses \\multicolumn; audit compiled cell header scopes. Fix: Inspect compiled table cell headers and scopes using 'ltxua audit --tags'."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.26",
+            "fix": "Inspect compiled table cell headers and scopes using 'ltxua audit --tags'.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-TAB-004",
+          "level": "warning",
+          "message": {
+            "text": "Nested 'tabular' inside another table environment breaks simple table tagging. Fix: Flatten nested tabular structures or mark outer layout grids with table/tagging=presentation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2.5.26",
+            "fix": "Flatten nested tabular structures or mark outer layout grids with table/tagging=presentation.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-TAG-003",
+          "level": "warning",
+          "message": {
+            "text": "Deprecated pre-v1.0 tagpdf key 'uncompress' inside \\tagpdfsetup. Fix: Replace deprecated pre-v1.0 tagpdf keys/commands with modern \\DocumentMetadata / tagpdf v1.0+ interfaces."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "LaTeX tagpdf v1.0+ migration",
+            "fix": "Replace deprecated pre-v1.0 tagpdf keys/commands with modern \\DocumentMetadata / tagpdf v1.0+ interfaces.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-TAG-004",
+          "level": "warning",
+          "message": {
+            "text": "Raw PDF command '\\pdfliteral' may inject untagged PDF operators or alter catalog. Fix: Replace \\pdfcatalog, \\special, or \\pdfliteral with LaTeX pdfmanagement / tagpdf interfaces."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "ISO 14289-2 §8.2 / PDF Content Streams",
+            "fix": "Replace \\pdfcatalog, \\special, or \\pdfliteral with LaTeX pdfmanagement / tagpdf interfaces.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-TAG-001",
+          "level": "error",
+          "message": {
+            "text": "Unclosed \\tagstructbegin (missing matching \\tagstructend before end of file). Fix: Match every \\tagstructbegin{...} with a corresponding \\tagstructend in the same scope."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "LaTeX tagpdf",
+            "fix": "Match every \\tagstructbegin{...} with a corresponding \\tagstructend in the same scope.",
+            "source": "static"
+          }
+        },
+        {
+          "ruleId": "UA-TAG-002",
+          "level": "error",
+          "message": {
+            "text": "Unclosed \\tagmcbegin (missing matching \\tagmcend before end of file). Fix: Match every \\tagmcbegin{...} with a corresponding \\tagmcend."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/broken_all_families.tex"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "exact",
+            "reference": "LaTeX tagpdf",
+            "fix": "Match every \\tagmcbegin{...} with a corresponding \\tagmcend.",
+            "source": "static"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+# OFFLINE PROTOTYPE SUBSET — NOT AN AUTHORITATIVE MIRROR OF CTAN latex-tagging-status
+# Live texlua runs dynamically locate TeX Live's installed latex-tagging-status via kpse.
+# Columns: name<TAB>kind<TAB>status<TAB>note
+# Valid statuses: compatible | partially-compatible | currently-incompatible | no-support | unknown
+name	kind	status	note
+article	class	compatible	Standard LaTeX class supported by latex-lab tagging.
+report	class	compatible	Standard LaTeX class supported by latex-lab tagging.
+book	class	compatible	Standard LaTeX class supported by latex-lab tagging.
+mitthesis	class	compatible	Maintained with native PDF/UA-2 tagging support.
+ltx-talk	class	compatible	Modern tagged presentation class.
+memoir	class	partially-compatible	Check custom float, header, and ToC overrides during tagging.
+acmart	class	partially-compatible	Recent versions add partial tagging; verify compiled structure tree.
+beamer	class	currently-incompatible	Overlay and frame internals conflict with current tagging sockets; consider ltx-talk.
+revtex4-2	class	currently-incompatible	Legacy class internals conflict with LaTeX tagging phase-III sockets.
+graphicx	package	compatible	Supports native alt={...} and artifact keys in modern LaTeX.
+amsmath	package	compatible	Supported with tagging-setup={math/setup=mathml-SE} under LuaLaTeX.
+amssymb	package	compatible	Compatible with LuaLaTeX/unicode-math or tagged symbol mappings.
+hyperref	package	compatible	Native PDF management and tagged link annotations supported.
+booktabs	package	compatible	Compatible with modern table tagging sockets.
+geometry	package	compatible	Page geometry compatible with tagged PDF output.
+babel	package	compatible	Language switching integrates with PDF /Lang tagging.
+fontspec	package	compatible	Recommended Unicode font loader for LuaLaTeX tagged PDF.
+unicode-math	package	compatible	Recommended Unicode math package for LuaLaTeX MathML-SE.
+xcolor	package	compatible	Color management compatible with tagging (ensure non-color cues).
+array	package	compatible	Core tabular extension supported by table tagging sockets.
+enumitem	package	compatible	Compatible with list tagging in recent TeX Live releases.
+caption	package	compatible	Supports tagged captions when updated to recent versions.
+subfiles	package	compatible	Multi-file inclusion compatible with root \DocumentMetadata.
+import	package	compatible	Relative file inclusion compatible with tagged workflows.
+microtype	package	compatible	Micro-typographic adjustments compatible under LuaLaTeX.
+siunitx	package	compatible	Supported in current TeX Live with math/text tagging.
+tabularx	package	compatible	Supported by modern LaTeX table tagging sockets.
+longtable	package	compatible	Supported by modern LaTeX table tagging sockets; set header-rows.
+multirow	package	partially-compatible	Complex vertical cell spans may require manual TH/scope audit.
+tikz	package	partially-compatible	Graphics require explicit alt={...} or artifact tagging wrapper.
+pgfplots	package	partially-compatible	Plot graphics require explicit alt={...} or artifact tagging wrapper.
+circuitikz	package	partially-compatible	Circuit diagrams require explicit alt={...} or artifact tagging wrapper.
+listings	package	partially-compatible	Code blocks need tagging socket checks for line numbers and spaces.
+minted	package	partially-compatible	External Pygments highlighting may require tagging review.
+tcolorbox	package	partially-compatible	Complex framed boxes may need explicit tagging configuration.
+biblatex	package	partially-compatible	Verify bibliography list tags and link structures in compiled PDF.
+natbib	package	partially-compatible	Check citation link tagging in compiled PDF output.
+fancyhdr	package	partially-compatible	Running headers/footers must be tagged as artifacts; verify output.
+titlesec	package	currently-incompatible	Redefines sectioning internals in ways that break heading tagging sockets.
+multicol	package	currently-incompatible	Multi-column balancing currently conflicts with tagging structure flow.
+wrapfig	package	currently-incompatible	Wrapped float insertions conflict with tagged paragraph structure.
+float	package	partially-compatible	Check custom float environments for proper caption/figure structure.
+subfig	package	no-support	Obsolete package with no tagging support; migrate to subcaption or modern floats.
+algorithm2e	package	currently-incompatible	Custom float and line-numbering hooks conflict with tagging sockets.
+draftwatermark	package	no-support	Injects raw background content without tagging artifact support.
+inputenc	package	compatible	Unnecessary under UTF-8 LuaLaTeX; triggers engine warning if mathml-SE is used.
+cmap	package	no-support	pdfTeX-specific ToUnicode helper; unnecessary and unsupported in LuaLaTeX tagging.
+unknownpkg	package	unknown	Prototype fixture entry representing an uncategorized CTAN package.

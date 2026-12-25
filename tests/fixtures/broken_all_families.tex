@@ -1,0 +1,68 @@
+% !TeX program = pdflatex
+% Fixture exercising every static rule family: META, PKG, FIG, TAB, STR, TAG
+\documentclass{article}
+\DocumentMetadata{lang=english, tagging=off}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{unknownpkg}
+\usepackage{axessibility}
+
+\author{\begin{tabular}{c} Example Author \end{tabular}}
+
+\begin{document}
+
+\section{Introduction}
+\subsubsection{Skipped Subsection Heading}
+\subsection{}
+
+\noindent\textbf{\Large Visual Pseudo Heading}
+
+Inline alert in \textcolor{red}{color alone} and a bad link \href{https://example.org}{click here}.
+
+Plain TeX display math:
+$$E = mc^2$$
+
+\begin{figure}
+  \includegraphics{missing_alt.png}
+\end{figure}
+
+\begin{figure}
+  \includegraphics[alt={   }]{empty_alt.png}
+  \caption{Empty alt example.}
+\end{figure}
+
+\begin{figure}
+  \includegraphics[alt={fig1.png}]{fig1.png}
+  \caption{Placeholder filename alt example.}
+\end{figure}
+
+\begin{tikzpicture}
+  \draw (0,0) -- (2,1);
+\end{tikzpicture}
+
+\begin{tabular}{ll}
+  A & B \\
+  1 & 2 \\
+\end{tabular}
+
+\begin{table}
+  \tagpdfsetup{table/header-rows=0}
+  \caption{Data table with header-rows explicitly zeroed.}
+  \begin{tabular}{ll}
+    \multicolumn{2}{c}{Merged Header} \\
+    Row & \begin{tabular}{c} Nested \end{tabular} \\
+  \end{tabular}
+\end{table}
+
+\tagpdfsetup{uncompress}
+\pdfliteral{q 0 0 1 rg Q}
+\tagstructbegin{tag=Div}
+\tagmcbegin{tag=P}
+Unclosed low-level tagging region.
+
+\end{document}

@@ -1,0 +1,67 @@
+{
+  "report": {
+    "jobs": [
+      {
+        "validationResult": {
+          "compliant": false,
+          "profileName": "PDF/UA-2 validation profile",
+          "details": {
+            "ruleSummaries": [
+              {
+                "specification": "ISO 14289-2:2024",
+                "clause": "8.2.5.14",
+                "testNumber": 1,
+                "ruleStatus": "PASSED",
+                "description": "Natural language is specified on Document structure element.",
+                "checks": []
+              },
+              {
+                "specification": "ISO 14289-2:2024",
+                "clause": "8.2.5.26",
+                "testNumber": 1,
+                "ruleStatus": "FAILED",
+                "description": "Figure structure element lacks Alt or ActualText attribute.",
+                "checks": [
+                  {
+                    "status": "failed",
+                    "context": "root/document[0]/StructTreeRoot[0]/SEDocument[0]/SEFigure[1]",
+                    "errorMessage": "Figure has neither Alt nor ActualText."
+                  }
+                ]
+              },
+              {
+                "specification": "ISO 14289-2:2024",
+                "clause": "8.2.5.26",
+                "testNumber": 2,
+                "ruleStatus": "FAILED",
+                "description": "Table structure element contains no TH header cells.",
+                "checks": [
+                  {
+                    "status": "failed",
+                    "context": "root/document[0]/StructTreeRoot[0]/SEDocument[0]/SETable[0]",
+                    "captionHint": "Calibration parameters for detector channels.",
+                    "errorMessage": "Table has zero TH descendants."
+                  }
+                ]
+              },
+              {
+                "specification": "ISO 14289-2:2024",
+                "clause": "8.8",
+                "testNumber": 1,
+                "ruleStatus": "FAILED",
+                "description": "Document ViewerPreferences DisplayDocTitle or dc:title missing.",
+                "checks": [
+                  {
+                    "status": "failed",
+                    "context": "root/document[0]",
+                    "errorMessage": "Missing PDF/UA-2 document title metadata."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

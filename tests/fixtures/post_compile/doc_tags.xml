@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic show-pdf-tags XML output fixture exercising UA-POST-003 and UA-POST-004 -->
+<StructTreeRoot>
+  <Document Lang="en-US">
+    <H1>Experimental Setup</H1>
+    <Part>
+      <Caption>Spectral response across wavelength bands.</Caption>
+      <Figure />
+    </Part>
+    <Figure />
+    <H3>Calibration Details</H3>
+    <Table>
+      <Caption>Calibration parameters for detector channels.</Caption>
+      <TR>
+        <TD>Channel</TD>
+        <TD>Gain</TD>
+      </TR>
+      <TR>
+        <TD>Ch-1</TD>
+        <TD>1.04</TD>
+      </TR>
+    </Table>
+    <Formula>eta(lambda)</Formula>
+  </Document>
+</StructTreeRoot>

@@ -1,0 +1,59 @@
+\DocumentMetadata{
+  lang=en-US,
+  pdfversion=2.0,
+  pdfstandard=ua-2,
+  tagging=on,
+  tagging-setup={math/setup=mathml-SE}
+}
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{listings,minted} % ltxua: disable=UA-PKG-002
+
+\title{Lexer Traps and Config Verification}
+\hypersetup{pdftitle={Lexer Traps and Config Verification}}
+
+\begin{document}
+\section{Safe Regions and Tricky Escapes}
+
+Progress reached 95\% before reading \href{https://example.org/docs}{the complete accessibility guide}.
+
+\begin{verbatim}
+$$a^2 + b^2 = c^2$$
+\includegraphics{verbatim_trap.png}
+\pdfliteral{raw}
+\tagstructbegin{tag=Div}
+\end{verbatim}
+
+\begin{lstlisting}
+\includegraphics{lstlisting_trap.png}
+$$x = y$$
+\end{lstlisting}
+
+\begin{minted}{latex}
+\includegraphics{minted_trap.png}
+\special{ps: raw}
+\end{minted}
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \__ltxua_demo:n #1 {
+  \includegraphics{expl3_internal_trap.png}
+  \tagstructbegin{tag=Div}
+}
+\ExplSyntaxOff
+
+\begin{figure}[htbp]
+  \includegraphics[width=0.8\linewidth, alt={Plot of $f(x)=\{a,b\}$ over the interval $[0,1]$}]{set_plot.pdf}
+  \caption{Nested and escaped braces inside an alt attribute.}
+\end{figure}
+
+% ltxua: disable-next-line=UA-FIG-001
+\includegraphics[width=0.5\linewidth]{legacy_suppressed.png}
+
+\begin{figure}[htbp]
+  \myfig{throughput.pdf}{Throughput curve scaling linearly from 100 to 800 ops/sec}
+  \caption{Custom wrapper macro validated via .ltxuarc configuration.}
+\end{figure}
+
+\end{document}

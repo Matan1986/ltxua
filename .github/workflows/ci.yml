@@ -1,0 +1,143 @@
+name: ltxua CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-reference-tests:
+    name: Python 3.12 Reference & Static Lua Parity Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python reference and test modules
+        run: |
+          python -B -c "
+          import pathlib, py_compile
+          files = sorted(
+              list(pathlib.Path('ref_python').rglob('*.py'))
+              + list(pathlib.Path('tests').rglob('*.py'))
+          )
+          assert files, 'No Python files found'
+          for f in files:
+              py_compile.compile(str(f), doraise=True)
+          print(f'py_compile OK: {len(files)} files')
+          "
+
+      - name: Run pure-stdlib unit and Lua parity test suite
+        run: python -B -m unittest discover -s tests -v
+
+  texlua-live-ci:
+    name: Live texlua Fixture & SARIF/JSON Verification (Zero-JVM)
+    runs-on: ubuntu-latest
+    container:
+      image: texlive/texlive:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure Python 3 stdlib is available for JSON/SARIF assertions
+        run: |
+          if ! command -v python3 >/dev/null 2>&1; then
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update -qq
+            apt-get install -y -qq --no-install-recommends python3-minimal
+          fi
+          texlua --version
+          python3 --version
+
+      - name: Run live texlua across fixtures and validate exit codes + JSON/SARIF
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ltxua_ci
+
+          # 1. Clean PDF/UA-2 document -> expect exit code 0 and 0 diagnostics
+          texlua scripts/ltxua/ltxua.lua check --format=json \
+            tests/fixtures/clean_ua2/main.tex > /tmp/ltxua_ci/clean_ua2.json
+
+          # 2. Split-preamble document -> expect exit code 0 and 0 diagnostics
+          texlua scripts/ltxua/ltxua.lua check --format=json \
+            tests/fixtures/preamble_split/main.tex > /tmp/ltxua_ci/preamble_split.json
+
+          # 3. Lexer traps & custom .ltxuarc.lua config -> expect exit code 0 and 0 diagnostics
+          texlua scripts/ltxua/ltxua.lua check --format=json \
+            --config=tests/fixtures/tricky_traps.ltxuarc.lua \
+            tests/fixtures/tricky_traps.tex > /tmp/ltxua_ci/tricky_traps.json
+
+          # 4. Broken fixture across all 6 static families -> expect exit code 1 + valid SARIF 2.1.0
+          set +e
+          texlua scripts/ltxua/ltxua.lua check --format=sarif \
+            tests/fixtures/broken_all_families.tex > /tmp/ltxua_ci/broken.sarif.json
+          rc_broken=$?
+          set -e
+          if [ "$rc_broken" -ne 1 ]; then
+            echo "Expected exit code 1 for broken_all_families.tex, got $rc_broken"
+            exit 1
+          fi
+
+          # 5. Post-compile audit (.log + show-pdf-tags XML + veraPDF JSON) -> expect exit code 1 + valid JSON
+          set +e
+          texlua scripts/ltxua/ltxua.lua audit --format=json \
+            --log=tests/fixtures/post_compile/doc.log \
+            --tags=tests/fixtures/post_compile/doc_tags.xml \
+            --verapdf=tests/fixtures/post_compile/doc_verapdf.json \
+            tests/fixtures/post_compile/doc.tex > /tmp/ltxua_ci/post_audit.json
+          rc_audit=$?
+          set -e
+          if [ "$rc_audit" -ne 1 ]; then
+            echo "Expected exit code 1 for post_compile/doc.tex audit, got $rc_audit"
+            exit 1
+          fi
+
+          # Validate all emitted JSON and SARIF 2.1.0 payloads using Python stdlib json only
+          python3 -B - <<'PY'
+          import json
+
+          for name in ("clean_ua2", "preamble_split", "tricky_traps"):
+              with open(f"/tmp/ltxua_ci/{name}.json", encoding="utf-8") as fh:
+                  data = json.load(fh)
+              assert data["tool"] == "ltxua", f"{name}: bad tool"
+              assert data["summary"]["total"] == 0, f"{name}: expected 0 diagnostics, got {data['diagnostics']}"
+
+          with open("/tmp/ltxua_ci/broken.sarif.json", encoding="utf-8") as fh:
+              sarif = json.load(fh)
+          assert sarif["version"] == "2.1.0", "SARIF version mismatch"
+          assert sarif["$schema"] == "https://json.schemastore.org/sarif-2.1.0.json"
+          run0 = sarif["runs"][0]
+          assert run0["tool"]["driver"]["name"] == "ltxua"
+          assert len(run0["tool"]["driver"]["rules"]) == 36
+          results = run0["results"]
+          triggered_ids = {r["ruleId"] for r in results}
+          triggered_families = {rid.split("-")[1] for rid in triggered_ids}
+          assert triggered_families == {"META", "PKG", "FIG", "TAB", "STR", "TAG"}, triggered_families
+          assert len(triggered_ids) >= 29, f"Only {len(triggered_ids)} rules triggered"
+
+          with open("/tmp/ltxua_ci/post_audit.json", encoding="utf-8") as fh:
+              audit = json.load(fh)
+          assert audit["mode"] == "audit"
+          post_diags = [d for d in audit["diagnostics"] if d.get("source") == "post"]
+          post_ids = {d["rule_id"] for d in post_diags}
+          assert post_ids == {
+              "UA-POST-001", "UA-POST-002", "UA-POST-003", "UA-POST-004", "UA-POST-005"
+          }, post_ids
+          confs = {d["confidence"] for d in post_diags}
+          assert confs == {"exact", "approximate"}, confs
+
+          print(
+              f"Live texlua CI PASSED: clean/split/traps=0 diags; "
+              f"broken SARIF={len(results)} results ({len(triggered_ids)} unique rules); "
+              f"post audit={len(audit['diagnostics'])} diags across all 5 UA-POST rules."
+          )
+          PY
