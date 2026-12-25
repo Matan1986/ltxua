@@ -4,9 +4,9 @@
 -- License: MIT (planned dual MIT / LPPL 1.3c+ for CTAN release)
 -- Pure-Lua 5.3 (texlua) implementation; zero external runtime dependencies
 
--- Initialize kpse when executed under texlua
+-- Initialize kpse when executed under texlua (pass arg[-1] as argv0 per TeX Live convention)
 if kpse and type(kpse.set_program_name) == "function" then
-  kpse.set_program_name("ltxua")
+  pcall(kpse.set_program_name, (arg and arg[-1]) or "texlua", "ltxua")
 end
 
 -- Bootstrap package.path relative to this script's directory

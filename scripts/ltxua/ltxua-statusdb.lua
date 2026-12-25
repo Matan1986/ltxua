@@ -39,7 +39,7 @@ function M.parse_tsv(content)
       local kind = cols[2] or "package"
       local status = cols[3] or "unknown"
       local note = cols[4] or ""
-      if name and name ~= "" and name ~= "name" then
+      if #cols >= 3 and name and name ~= "" and name ~= "name" then
         if not M.VALID_STATUSES[status] then
           status = "unknown"
         end
@@ -118,7 +118,7 @@ function M.discover_default(script_dir)
       local found = kpse.find_file(fname, "texmfscripts") or kpse.find_file(fname, "tex")
       if found then
         local db = M.load_file(found)
-        if db then
+        if db and next(db.entries) ~= nil then
           return db
         end
       end
