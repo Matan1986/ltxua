@@ -9,10 +9,20 @@ if kpse and type(kpse.set_program_name) == "function" then
   pcall(kpse.set_program_name, (arg and arg[-1]) or "texlua", "ltxua")
 end
 
--- Bootstrap package.path relative to this script's directory
+-- Bootstrap module loader: check script_dir first (standalone repo), then fall back to kpse/package.path
 local script_path = (arg and arg[0]) or "scripts/ltxua/ltxua.lua"
 local script_dir = script_path:gsub("\\", "/"):match("^(.*)/[^/]+$") or "."
 package.path = script_dir .. "/?.lua;" .. package.path
+if type(package.searchers) == "table" then
+  table.insert(package.searchers, 2, function(modname)
+    local candidate = script_dir .. "/" .. modname:gsub("%.", "/") .. ".lua"
+    local loader = loadfile(candidate)
+    if loader then
+      return loader, candidate
+    end
+    return "\n\tno file '" .. candidate .. "'"
+  end)
+end
 
 local cfgmod = require("ltxua-config")
 local project_mod = require("ltxua-project")
